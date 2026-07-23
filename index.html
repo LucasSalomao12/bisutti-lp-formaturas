@@ -65,7 +65,7 @@
   .pcard{background:#fff;border-radius:14px;overflow:hidden;box-shadow:0 2px 10px rgba(0,0,0,.06);text-align:center}
   .pcard img{width:100%;height:210px;object-fit:cover}
   .pcard .pad{padding:12px 20px 26px}
-  .pcard h3{font-size:17px;font-weight:700;letter-spacing:.02em}
+  .pcard h3{font-size:17px;font-weight:700;letter-spacing:.02em;color:var(--ink)}
   .pcard .by{font-family:'Nunito';font-weight:700;font-size:11.5px;letter-spacing:.06em;color:var(--copper);text-transform:uppercase;margin:4px 0 8px}
   .pcard p{font-size:14px;color:#4a4a4a}
   .icon-card{border:1px solid #ddc7b5;box-shadow:none}
@@ -416,8 +416,8 @@
     setTimeout(measure, 400);
 
     const SPEED = 40; // px/s continuous glide
-    const TWEEN_MS = 600, RESUME_MS = 5000;
-    let offset = 0, hovering = false, pausedUntil = 0;
+    const TWEEN_MS = 600;
+    let offset = 0, hovering = false;
     let tweening = false, tweenStart = 0, tweenTarget = 0, tweenT0 = 0;
 
     function wrap(v) {
@@ -434,7 +434,6 @@
       tweenTarget = offset + avgStep * imagesCount;
       tweenT0 = performance.now();
       tweening = true;
-      pausedUntil = tweenT0 + TWEEN_MS + RESUME_MS;
     }
 
     document.getElementById('momentosPrev').addEventListener('click', () => navBy(-2));
@@ -452,7 +451,7 @@
         const p = Math.min(1, (t - tweenT0) / TWEEN_MS);
         offset = tweenStart + (tweenTarget - tweenStart) * easeOutCubic(p);
         if (p >= 1) tweening = false;
-      } else if (!hovering && t >= pausedUntil) {
+      } else if (!hovering) {
         offset += SPEED * dt;
       }
       offset = wrap(offset);
