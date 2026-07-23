@@ -57,7 +57,7 @@
   .pillar{background:rgba(20,16,14,.55);border-radius:14px;padding:30px 22px;backdrop-filter:blur(3px)}
   .pillar img{width:56px;height:56px;margin:0 auto 16px;border-radius:50%}
   .pillar .t{font-family:'Barlow';font-weight:700;font-size:17px;letter-spacing:.02em;text-transform:uppercase}
-  .pillar .d{font-size:14.5px;font-weight:300;margin-top:10px;line-height:1.5}
+  .pillar .d{font-size:14.5px;font-weight:300;margin-top:10px;line-height:1.5;min-height:66px}
 
   /* generic photo-top cards */
   .grid{display:grid;gap:24px;margin-top:42px}
@@ -76,14 +76,21 @@
   .tab{font-family:'Barlow';font-weight:700;font-size:18px;color:#9d9d9d;cursor:pointer;padding-bottom:6px;border-bottom:2px solid transparent;text-transform:uppercase}
   .tab.active{color:#000;border-color:var(--copper)}
   .vgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:26px}
-  .vcell{position:relative;border-radius:12px;overflow:hidden;aspect-ratio:4/3;background:#eee}
-  .vcell img{width:100%;height:100%;object-fit:cover;transition:transform .3s}
-  .vcell:hover img{transform:scale(1.04)}
-  .vcell .nm{position:absolute;left:0;right:0;bottom:0;padding:26px 12px 10px;background:linear-gradient(transparent,rgba(0,0,0,.72));color:#fff;font-family:'Nunito';font-weight:700;font-size:12px;letter-spacing:.05em;text-transform:uppercase;text-align:left}
+  .vcell{position:relative;border-radius:12px;overflow:hidden;aspect-ratio:4/3;background:#eee;cursor:pointer}
+  .vcell img{width:100%;height:100%;object-fit:cover;transition:transform .4s ease,filter .4s ease}
+  .vcell:hover img{transform:scale(1.08);filter:blur(5px) brightness(.55)}
+  .vcell .nm{position:absolute;left:0;right:0;bottom:0;padding:26px 12px 10px;background:linear-gradient(transparent,rgba(0,0,0,.72));color:#fff;font-family:'Nunito';font-weight:700;font-size:12px;letter-spacing:.05em;text-transform:uppercase;text-align:center;transition:all .35s ease;display:flex;align-items:flex-end;justify-content:center}
+  .vcell:hover .nm{top:0;background:rgba(0,0,0,.25);font-size:19px;letter-spacing:.07em;align-items:center;padding:0}
 
   /* horizontal photo carousel */
-  .hscroll{display:flex;gap:16px;overflow-x:auto;padding:34px 4px 12px;scroll-snap-type:x mandatory}
-  .hscroll img{height:300px;border-radius:12px;scroll-snap-align:start;flex:0 0 auto;width:auto}
+  .carousel{position:relative}
+  .hscroll{display:flex;gap:16px;overflow-x:auto;padding:34px 4px 12px;scroll-behavior:smooth;scrollbar-width:none;-ms-overflow-style:none}
+  .hscroll::-webkit-scrollbar{display:none}
+  .hscroll img{height:300px;border-radius:12px;flex:0 0 auto;width:auto}
+  .car-arrow{position:absolute;top:calc(50% + 11px);transform:translateY(-50%);width:44px;height:44px;border-radius:50%;background:rgba(0,0,0,.55);color:#fff;border:none;font-size:19px;line-height:1;cursor:pointer;z-index:5;display:flex;align-items:center;justify-content:center;transition:background .2s}
+  .car-arrow:hover{background:rgba(0,0,0,.82)}
+  .car-arrow.left{left:4px}
+  .car-arrow.right{right:4px}
 
   /* CTA banner */
   .banner{color:#fff;text-align:center;background:#2a2320 center/cover no-repeat}
@@ -241,16 +248,20 @@
     <h2 class="sec">Cada detalhe pensado com excelência para celebrar a sua conquista à altura</h2>
     <p class="lead">Da primeira taça de champanhe à última foto na pista de dança, cada detalhe pensado para criar memórias que você e a sua turma levarão para sempre</p>
   </div>
-  <div class="hscroll wrap">
-    <img src="lp-img/momento-1.png">
-    <img src="lp-img/momento-2.png">
-    <img src="lp-img/momento-3.png">
-    <img src="lp-img/momento-4.png">
-    <img src="lp-img/momento-5.png">
-    <img src="lp-img/momento-6.png">
-    <img src="lp-img/momento-7.png">
-    <img src="lp-img/momento-8.png">
-    <img src="lp-img/momento-9.png">
+  <div class="carousel wrap">
+    <button class="car-arrow left" id="momentosPrev" aria-label="Anteriores">&#10094;</button>
+    <div class="hscroll" id="momentosScroll">
+      <img src="lp-img/momento-1.png">
+      <img src="lp-img/momento-2.png">
+      <img src="lp-img/momento-3.png">
+      <img src="lp-img/momento-4.png">
+      <img src="lp-img/momento-5.png">
+      <img src="lp-img/momento-6.png">
+      <img src="lp-img/momento-7.png">
+      <img src="lp-img/momento-8.png">
+      <img src="lp-img/momento-9.png">
+    </div>
+    <button class="car-arrow right" id="momentosNext" aria-label="Próximas">&#10095;</button>
   </div>
 </section>
 
@@ -377,6 +388,44 @@
     t.classList.add('active');
     ['sp','br','mundo'].forEach(k => document.getElementById('tab-' + k).style.display = (k === t.dataset.t) ? 'grid' : 'none');
   }));
+
+  // momentos carousel: autoplay + arrows (±2 images) + 5s pause after manual nav
+  (function() {
+    const track = document.getElementById('momentosScroll');
+    if (!track) return;
+    const imgs = track.querySelectorAll('img');
+    const GAP = 16, AUTO_MS = 3000, RESUME_MS = 5000;
+    let autoTimer = null, resumeTimer = null;
+
+    function step() { return (imgs[0]?.getBoundingClientRect().width || 300) + GAP; }
+    function maxScroll() { return track.scrollWidth - track.clientWidth; }
+
+    function autoAdvance() {
+      const max = maxScroll();
+      if (track.scrollLeft >= max - 4) track.scrollTo({ left: 0, behavior: 'smooth' });
+      else track.scrollTo({ left: track.scrollLeft + step(), behavior: 'smooth' });
+    }
+    function startAuto() { stopAuto(); autoTimer = setInterval(autoAdvance, AUTO_MS); }
+    function stopAuto() { if (autoTimer) clearInterval(autoTimer); autoTimer = null; }
+    function pauseThenResume() {
+      stopAuto();
+      if (resumeTimer) clearTimeout(resumeTimer);
+      resumeTimer = setTimeout(startAuto, RESUME_MS);
+    }
+    function navBy(n) {
+      const max = maxScroll();
+      const target = Math.max(0, Math.min(max, track.scrollLeft + step() * n));
+      track.scrollTo({ left: target, behavior: 'smooth' });
+      pauseThenResume();
+    }
+
+    document.getElementById('momentosPrev').addEventListener('click', () => navBy(-2));
+    document.getElementById('momentosNext').addEventListener('click', () => navBy(2));
+    track.addEventListener('mouseenter', stopAuto);
+    track.addEventListener('mouseleave', startAuto);
+
+    startAuto();
+  })();
 </script>
 </body>
 </html>
