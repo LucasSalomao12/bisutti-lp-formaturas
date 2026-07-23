@@ -64,7 +64,7 @@
   .g3{grid-template-columns:repeat(3,1fr)}
   .pcard{background:#fff;border-radius:14px;overflow:hidden;box-shadow:0 2px 10px rgba(0,0,0,.06);text-align:center}
   .pcard img{width:100%;height:210px;object-fit:cover}
-  .pcard .pad{padding:22px 20px 26px}
+  .pcard .pad{padding:12px 20px 26px}
   .pcard h3{font-size:17px;font-weight:700;letter-spacing:.02em}
   .pcard .by{font-family:'Nunito';font-weight:700;font-size:11.5px;letter-spacing:.06em;color:var(--copper);text-transform:uppercase;margin:4px 0 8px}
   .pcard p{font-size:14px;color:#4a4a4a}
@@ -78,15 +78,15 @@
   .vgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:26px}
   .vcell{position:relative;border-radius:12px;overflow:hidden;aspect-ratio:4/3;background:#eee;cursor:pointer}
   .vcell img{width:100%;height:100%;object-fit:cover;transition:transform .4s ease,filter .4s ease}
-  .vcell:hover img{transform:scale(1.08);filter:blur(5px) brightness(.55)}
+  .vcell:hover img{transform:scale(1.04);filter:blur(4px) brightness(.6)}
   .vcell .nm{position:absolute;left:0;right:0;bottom:0;padding:26px 12px 10px;background:linear-gradient(transparent,rgba(0,0,0,.72));color:#fff;font-family:'Nunito';font-weight:700;font-size:12px;letter-spacing:.05em;text-transform:uppercase;text-align:center;transition:all .35s ease;display:flex;align-items:flex-end;justify-content:center}
-  .vcell:hover .nm{top:0;background:rgba(0,0,0,.25);font-size:19px;letter-spacing:.07em;align-items:center;padding:0}
+  .vcell:hover .nm{top:0;background:rgba(0,0,0,.25);align-items:center;padding:0}
 
   /* horizontal photo carousel */
   .carousel{position:relative}
-  .hscroll{display:flex;gap:16px;overflow-x:auto;padding:34px 4px 12px;scroll-behavior:smooth;scrollbar-width:none;-ms-overflow-style:none}
-  .hscroll::-webkit-scrollbar{display:none}
-  .hscroll img{height:300px;border-radius:12px;flex:0 0 auto;width:auto}
+  .hscroll{overflow:hidden;padding:34px 4px 12px}
+  .hscroll-track{display:flex;gap:16px;will-change:transform}
+  .hscroll-track img{height:300px;border-radius:12px;flex:0 0 auto;width:auto}
   .car-arrow{position:absolute;top:calc(50% + 11px);transform:translateY(-50%);width:44px;height:44px;border-radius:50%;background:rgba(0,0,0,.55);color:#fff;border:none;font-size:19px;line-height:1;cursor:pointer;z-index:5;display:flex;align-items:center;justify-content:center;transition:background .2s}
   .car-arrow:hover{background:rgba(0,0,0,.82)}
   .car-arrow.left{left:4px}
@@ -166,7 +166,7 @@
   <div class="pillars">
     <div class="pillar"><img src="https://file.getpumped.ai/afdb70a5d71719025021a1d0b97acc0289b15dd86eba162b00956a2568afee03?v=0" alt=""><div class="t">Simplicidade</div><div class="d">Tudo o que a sua formatura precisa, em um só lugar</div></div>
     <div class="pillar"><img src="https://file.getpumped.ai/1b8160857fef98944ddab6aaf33d4d1c9bd64c4a5a1a7779786dde5614d95ee1?v=0" alt=""><div class="t">Sofisticação</div><div class="d">Especialistas cuidam de cada mínimo detalhe do seu evento</div></div>
-    <div class="pillar"><img src="https://file.getpumped.ai/7a4090f3198af87bcd0cac1fb7c2d54fea2db4bb6023819388d8ff75b87290b8?v=0" alt=""><div class="t">Customização</div><div class="d">Evento sob medida para contar a história da sua turma de forma única</div></div>
+    <div class="pillar"><img src="https://file.getpumped.ai/7a4090f3198af87bcd0cac1fb7c2d54fea2db4bb6023819388d8ff75b87290b8?v=0" alt=""><div class="t">Customização</div><div class="d">Evento sob medida para contar a história da sua turma</div></div>
     <div class="pillar"><img src="https://file.getpumped.ai/91c58685a42e34bca2968907218dca2bd9df5d3e9964cc980129e6ca2b7fdcc3?v=0" alt=""><div class="t">Emoção</div><div class="d">Tudo pensado para que você viva uma noite inesquecível</div></div>
   </div>
 </section>
@@ -251,15 +251,17 @@
   <div class="carousel wrap">
     <button class="car-arrow left" id="momentosPrev" aria-label="Anteriores">&#10094;</button>
     <div class="hscroll" id="momentosScroll">
-      <img src="lp-img/momento-1.png">
-      <img src="lp-img/momento-2.png">
-      <img src="lp-img/momento-3.png">
-      <img src="lp-img/momento-4.png">
-      <img src="lp-img/momento-5.png">
-      <img src="lp-img/momento-6.png">
-      <img src="lp-img/momento-7.png">
-      <img src="lp-img/momento-8.png">
-      <img src="lp-img/momento-9.png">
+      <div class="hscroll-track" id="momentosTrack">
+        <img src="lp-img/momento-1.png">
+        <img src="lp-img/momento-2.png">
+        <img src="lp-img/momento-3.png">
+        <img src="lp-img/momento-4.png">
+        <img src="lp-img/momento-5.png">
+        <img src="lp-img/momento-6.png">
+        <img src="lp-img/momento-7.png">
+        <img src="lp-img/momento-8.png">
+        <img src="lp-img/momento-9.png">
+      </div>
     </div>
     <button class="car-arrow right" id="momentosNext" aria-label="Próximas">&#10095;</button>
   </div>
@@ -389,42 +391,75 @@
     ['sp','br','mundo'].forEach(k => document.getElementById('tab-' + k).style.display = (k === t.dataset.t) ? 'grid' : 'none');
   }));
 
-  // momentos carousel: autoplay + arrows (±2 images) + 5s pause after manual nav
+  // momentos carousel: continuous seamless-loop slider + arrows (±2 images) + 5s pause after manual nav
   (function() {
-    const track = document.getElementById('momentosScroll');
-    if (!track) return;
-    const imgs = track.querySelectorAll('img');
-    const GAP = 16, AUTO_MS = 3000, RESUME_MS = 5000;
-    let autoTimer = null, resumeTimer = null;
+    const viewport = document.getElementById('momentosScroll');
+    const track = document.getElementById('momentosTrack');
+    if (!viewport || !track) return;
 
-    function step() { return (imgs[0]?.getBoundingClientRect().width || 300) + GAP; }
-    function maxScroll() { return track.scrollWidth - track.clientWidth; }
+    const originals = Array.from(track.children);
+    const N = originals.length;
+    originals.forEach(img => track.appendChild(img.cloneNode(true)));
 
-    function autoAdvance() {
-      const max = maxScroll();
-      if (track.scrollLeft >= max - 4) track.scrollTo({ left: 0, behavior: 'smooth' });
-      else track.scrollTo({ left: track.scrollLeft + step(), behavior: 'smooth' });
+    let cycleWidth = 0;
+    function measure() {
+      cycleWidth = track.children[N].offsetLeft - track.children[0].offsetLeft;
     }
-    function startAuto() { stopAuto(); autoTimer = setInterval(autoAdvance, AUTO_MS); }
-    function stopAuto() { if (autoTimer) clearInterval(autoTimer); autoTimer = null; }
-    function pauseThenResume() {
-      stopAuto();
-      if (resumeTimer) clearTimeout(resumeTimer);
-      resumeTimer = setTimeout(startAuto, RESUME_MS);
+    const allImgs = Array.from(track.querySelectorAll('img'));
+    let loadedCount = 0;
+    allImgs.forEach(img => {
+      if (img.complete) loadedCount++;
+      else img.addEventListener('load', () => { loadedCount++; if (loadedCount === allImgs.length) measure(); });
+    });
+    if (loadedCount === allImgs.length) measure();
+    window.addEventListener('resize', measure);
+    setTimeout(measure, 400);
+
+    const SPEED = 40; // px/s continuous glide
+    const TWEEN_MS = 600, RESUME_MS = 5000;
+    let offset = 0, hovering = false, pausedUntil = 0;
+    let tweening = false, tweenStart = 0, tweenTarget = 0, tweenT0 = 0;
+
+    function wrap(v) {
+      if (!cycleWidth) return v;
+      v = v % cycleWidth;
+      return v < 0 ? v + cycleWidth : v;
     }
-    function navBy(n) {
-      const max = maxScroll();
-      const target = Math.max(0, Math.min(max, track.scrollLeft + step() * n));
-      track.scrollTo({ left: target, behavior: 'smooth' });
-      pauseThenResume();
+    function easeOutCubic(t) { return 1 - Math.pow(1 - t, 3); }
+
+    function navBy(imagesCount) {
+      if (!cycleWidth) return;
+      const avgStep = cycleWidth / N;
+      tweenStart = offset;
+      tweenTarget = offset + avgStep * imagesCount;
+      tweenT0 = performance.now();
+      tweening = true;
+      pausedUntil = tweenT0 + TWEEN_MS + RESUME_MS;
     }
 
     document.getElementById('momentosPrev').addEventListener('click', () => navBy(-2));
     document.getElementById('momentosNext').addEventListener('click', () => navBy(2));
-    track.addEventListener('mouseenter', stopAuto);
-    track.addEventListener('mouseleave', startAuto);
+    viewport.addEventListener('mouseenter', () => hovering = true);
+    viewport.addEventListener('mouseleave', () => hovering = false);
 
-    startAuto();
+    let lastT = null;
+    function frame(t) {
+      if (lastT === null) lastT = t;
+      const dt = (t - lastT) / 1000;
+      lastT = t;
+
+      if (tweening) {
+        const p = Math.min(1, (t - tweenT0) / TWEEN_MS);
+        offset = tweenStart + (tweenTarget - tweenStart) * easeOutCubic(p);
+        if (p >= 1) tweening = false;
+      } else if (!hovering && t >= pausedUntil) {
+        offset += SPEED * dt;
+      }
+      offset = wrap(offset);
+      track.style.transform = `translateX(${-offset}px)`;
+      requestAnimationFrame(frame);
+    }
+    requestAnimationFrame(frame);
   })();
 </script>
 </body>
